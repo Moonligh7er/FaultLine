@@ -8,12 +8,11 @@ const ADMOB_TEST_ANDROID = 'ca-app-pub-3940256099942544~3347511713';
 const ADMOB_TEST_IOS = 'ca-app-pub-3940256099942544~1458002511';
 const realAdmobId = (v) => (v && !v.includes('xxxx') ? v : null);
 
-// Kokoro TTS (Modal). Overridable per build; the client allow-list
-// (src/services/security.ts) admits exactly these hosts.
-const KOKORO_TTS_URL =
-  process.env.KOKORO_TTS_URL || 'https://moons7onr--kokoro-tts-server-kokorotts-tts.modal.run';
-const KOKORO_HEALTH_URL =
-  process.env.KOKORO_HEALTH_URL || 'https://moons7onr--kokoro-tts-server-kokorotts-health.modal.run';
+// Read-aloud (Kokoro TTS) goes through the fault-line-web proxy, which holds
+// the Kokoro token server-side; the app never talks to Modal. Overridable per
+// build with TTS_PROXY_URL. The client allow-list (src/services/security.ts)
+// admits exactly this host.
+const TTS_PROXY_URL = process.env.TTS_PROXY_URL || 'https://app.fault-line.dev/api/tts';
 
 module.exports = {
   expo: {
@@ -121,8 +120,7 @@ module.exports = {
       supabaseUrl: process.env.SUPABASE_URL,
       supabaseAnonKey: process.env.SUPABASE_ANON_KEY,
       sentryDsn: process.env.SENTRY_DSN || '',
-      kokoroTtsUrl: KOKORO_TTS_URL,
-      kokoroHealthUrl: KOKORO_HEALTH_URL,
+      ttsProxyUrl: TTS_PROXY_URL,
       admobBannerIdAndroid: process.env.ADMOB_BANNER_ID_ANDROID || '',
       admobBannerIdIos: process.env.ADMOB_BANNER_ID_IOS || '',
       // Read by src/services/maps.ts — Android maps crash without a key.

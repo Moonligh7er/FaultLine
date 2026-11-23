@@ -1,19 +1,19 @@
 // ============================================================
-// Kokoro TTS — Modal-hosted GPU TTS server (shared across projects).
+// Kokoro TTS — shared Modal GPU TTS server, reached via fault-line-web.
 // ============================================================
-// Posts text → /tts → receives audio/wav → caches to a temp file →
-// plays via expo-av. Falls back to native expo-speech on failure
-// (network error, cold-start timeout, server unreachable).
+// Posts text → fault-line-web /api/tts → receives audio/wav → caches to a
+// temp file → plays via expo-av. Falls back to native expo-speech on failure
+// (network error, cold-start timeout, rate limit, proxy unreachable).
 //
-// Server URLs come from app config (extra.kokoroTtsUrl /
-// extra.kokoroHealthUrl, set in app.config.js, overridable with
-// KOKORO_TTS_URL / KOKORO_HEALTH_URL). Without them the app speaks with
-// expo-speech only.
+// The proxy URL comes from app config (extra.ttsProxyUrl, set in
+// app.config.js, overridable with TTS_PROXY_URL). Without it the app speaks
+// with expo-speech only.
 // Cold start: ~10-15s. Warm: <1s. Cost: ~$0.001/request.
 //
-// Auth: the endpoint is currently open. Request authentication has to be
-// added on the Modal side (e.g. a proxy/edge function holding the token);
-// a secret shipped in this app would be extractable, so none is sent here.
+// Auth: the Kokoro server requires a per-app bearer token. It lives only on
+// the fault-line-web server (which also rate-limits per visitor and
+// site-wide); a secret shipped in this app would be extractable, so the app
+// never calls Modal itself.
 // ============================================================
 
 import { Audio } from 'expo-av';
@@ -22,8 +22,7 @@ import * as Speech from 'expo-speech';
 import Constants from 'expo-constants';
 
 const extra = Constants.expoConfig?.extra || {};
-const KOKORO_ENDPOINT: string = extra.kokoroTtsUrl || '';
-const KOKORO_HEALTH: string = extra.kokoroHealthUrl || '';
+const TTS_ENDPOINT: string = extra.ttsProxyUrl || '';
 
 export type KokoroVoice =
   | 'af_bella'
@@ -113,13 +112,16 @@ export async function kokoroStop(): Promise<void> {
   }
 }
 
-/** Health-check the Kokoro server. Useful on app start to warm cold start. */
+/**
+ * Health-check read-aloud (GET on the proxy, which checks Kokoro). Useful on
+ * app start to warm the cold start.
+ */
 export async function kokoroHealthCheck(): Promise<boolean> {
-  if (!KOKORO_HEALTH) return false;
+  if (!TTS_ENDPOINT) return false;
   try {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 5000);
-    const res = await fetch(KOKORO_HEALTH, { signal: ctrl.signal });
+    const res = await fetch(TTS_ENDPOINT, { signal: ctrl.signal });
     clearTimeout(t);
     return res.ok;
   } catch {
@@ -134,20 +136,20 @@ async function fetchKokoroAudio(
   voice: KokoroVoice,
   speed: number,
 ): Promise<string> {
-  if (!KOKORO_ENDPOINT) throw new Error('Kokoro TTS URL not configured');
+  if (!TTS_ENDPOINT) throw new Error('TTS proxy URL not configured');
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
 
   try {
-    const res = await fetch(KOKORO_ENDPOINT, {
+    const res = await fetch(TTS_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'audio/wav' },
       body: JSON.stringify({ text, voice, speed }),
       signal: ctrl.signal,
     });
-    if (!res.ok) throw new Error(`Kokoro responded ${res.status}`);
+    if (!res.ok) throw new Error(`TTS proxy responded ${res.status}`);
 
-    // Read response as base64 (Modal serves raw audio/wav)
+    // Read response as base64 (the proxy returns raw audio/wav)
     const buf = await res.arrayBuffer();
     const base64 = arrayBufferToBase64(buf);
 
