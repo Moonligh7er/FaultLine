@@ -4,8 +4,7 @@ jest.mock('expo-constants', () => ({
   expoConfig: {
     extra: {
       supabaseUrl: 'https://dzewklljiksyivsfpunt.supabase.co',
-      kokoroTtsUrl: 'https://moons7onr--kokoro-tts-server-kokorotts-tts.modal.run',
-      kokoroHealthUrl: 'https://moons7onr--kokoro-tts-server-kokorotts-health.modal.run',
+      ttsProxyUrl: 'https://app.fault-line.dev/api/tts',
       sentryDsn: 'https://abc@o123.ingest.us.sentry.io/456',
     },
   },
@@ -23,8 +22,7 @@ describe('isAllowedHost', () => {
     '311.boston.gov',
     'seeclickfix.com',
     'api.seeclickfix.com',
-    'moons7onr--kokoro-tts-server-kokorotts-tts.modal.run',
-    'moons7onr--kokoro-tts-server-kokorotts-health.modal.run',
+    'app.fault-line.dev', // read-aloud proxy
     'o123.ingest.us.sentry.io',
   ])('allows %s', (host) => expect(isAllowedHost(host)).toBe(true));
 
@@ -34,8 +32,13 @@ describe('isAllowedHost', () => {
     'supabase.co',
     'evil-seeclickfix.com', // suffix without a dot boundary
     'seeclickfix.com.evil.net',
-    'attacker.modal.run', // only our Modal endpoints
+    // Kokoro on Modal is reached only through the proxy (token is server-side).
+    'moons7onr--kokoro-tts-server-kokorotts-tts.modal.run',
+    'moons7onr--kokoro-tts-server-kokorotts-health.modal.run',
+    'attacker.modal.run',
     'modal.run',
+    'fault-line.dev', // the static site, not the app
+    'evil.app.fault-line.dev',
     'api.anthropic.com', // server-side only
     '',
   ])('blocks %s', (host) => expect(isAllowedHost(host)).toBe(false));

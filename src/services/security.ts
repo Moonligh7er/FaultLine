@@ -114,9 +114,8 @@ const EXACT_HOSTS = [
   'geocoding.geo.census.gov', // election district overlay (Census geocoder)
   'tile.openstreetmap.org',
   '311.boston.gov', // Open311 (Boston)
-  // Kokoro TTS on Modal: the configured endpoints only, not all of modal.run.
-  hostOf(extra.kokoroTtsUrl),
-  hostOf(extra.kokoroHealthUrl),
+  // Read-aloud proxy (fault-line-web /api/tts); the app never calls Modal.
+  hostOf(extra.ttsProxyUrl),
   hostOf(extra.sentryDsn), // crash reports (JS transport)
 ].filter((h): h is string => !!h);
 
