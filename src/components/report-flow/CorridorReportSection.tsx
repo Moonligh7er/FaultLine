@@ -60,6 +60,7 @@ export function CorridorReportSection({
 
       <Field label="Street name" required>
         <TextInput
+          accessibilityLabel="Street name"
           style={styles.input}
           value={value.streetName ?? ''}
           onChangeText={(t) => update('streetName', t)}
@@ -73,6 +74,7 @@ export function CorridorReportSection({
         <View style={styles.rowItem}>
           <Field label="From cross street (optional)">
             <TextInput
+              accessibilityLabel="From cross street (optional)"
               style={styles.input}
               value={value.fromCrossStreet ?? ''}
               onChangeText={(t) => update('fromCrossStreet', t || undefined)}
@@ -85,6 +87,7 @@ export function CorridorReportSection({
         <View style={styles.rowItem}>
           <Field label="To cross street (optional)">
             <TextInput
+              accessibilityLabel="To cross street (optional)"
               style={styles.input}
               value={value.toCrossStreet ?? ''}
               onChangeText={(t) => update('toCrossStreet', t || undefined)}

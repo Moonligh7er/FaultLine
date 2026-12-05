@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import {
   View, Text, StyleSheet, FlatList, RefreshControl,
-  Dimensions, Platform, ListRenderItem,
+  useWindowDimensions, Platform, ListRenderItem,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -24,13 +24,12 @@ import { useVoiceCommand } from '../hooks/useVoiceCommand';
 import { HapticButton, FadeIn, StaggeredItem, Pulse } from '../components/AnimatedComponents';
 import { AudioGuideSession } from '../services/audioGuide';
 
-const { width: SCREEN_W } = Dimensions.get('window');
-const IS_SMALL_SCREEN = SCREEN_W < 375;
 
 type HomeNavProp = NativeStackNavigationProp<RootStackParamList & RootTabParamList>;
 
 export default function HomeScreen() {
   const navigation = useNavigation<HomeNavProp>();
+  const IS_SMALL_SCREEN = useWindowDimensions().width < 375;
   const insets = useSafeAreaInsets();
   const [recentReports, setRecentReports] = useState<Report[]>([]);
   const [offlineCount, setOfflineCount] = useState(0);

@@ -131,6 +131,7 @@ export default function FeedbackScreen() {
           <View style={styles.formCard}>
             <Text style={styles.fieldLabel}>Name (optional)</Text>
             <TextInput
+              accessibilityLabel="Name (optional)"
               style={styles.input}
               value={name}
               onChangeText={setName}
@@ -140,6 +141,7 @@ export default function FeedbackScreen() {
             />
             <Text style={styles.fieldLabel}>Email (optional — for follow-up)</Text>
             <TextInput
+              accessibilityLabel="Email (optional)"
               style={styles.input}
               value={email}
               onChangeText={setEmail}
@@ -152,6 +154,7 @@ export default function FeedbackScreen() {
             />
             <Text style={styles.fieldLabel}>{TAB_META[tab].subjectLabel} *</Text>
             <TextInput
+              accessibilityLabel={TAB_META[tab].subjectLabel}
               style={styles.input}
               value={subject}
               onChangeText={setSubject}
@@ -161,6 +164,7 @@ export default function FeedbackScreen() {
             />
             <Text style={styles.fieldLabel}>{TAB_META[tab].messageLabel} *</Text>
             <TextInput
+              accessibilityLabel={TAB_META[tab].messageLabel}
               style={[styles.input, styles.textArea]}
               value={message}
               onChangeText={setMessage}

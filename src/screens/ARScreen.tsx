@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Location from 'expo-location';
+import * as ScreenOrientation from 'expo-screen-orientation';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { COLORS, SPACING, FONT_SIZES, BORDER_RADIUS, SHADOWS } from '../constants/theme';
@@ -39,9 +40,13 @@ export default function ARScreen() {
   const headingSubRef = useRef<{ remove: () => void } | null>(null);
 
   useEffect(() => {
+    // Marker placement assumes the camera is held upright, so AR alone stays in
+    // portrait; the rest of the app rotates (WCAG 1.3.4 allows this where essential).
+    ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP).catch(() => {});
     init();
     return () => {
       headingSubRef.current?.remove();
+      ScreenOrientation.unlockAsync().catch(() => {});
     };
   }, []);
 
@@ -109,7 +114,7 @@ export default function ARScreen() {
       <View style={styles.permissionContainer}>
         <Icon name="camera-off" size={48} color={COLORS.textLight} />
         <Text style={styles.permissionText}>Camera access needed for AR view</Text>
-        <TouchableOpacity style={styles.permissionButton} onPress={requestPermission}>
+        <TouchableOpacity style={styles.permissionButton} onPress={requestPermission} accessibilityRole="button">
           <Text style={styles.permissionButtonText}>Grant Access</Text>
         </TouchableOpacity>
       </View>
@@ -139,6 +144,8 @@ export default function ARScreen() {
                 },
               ]}
               onPress={() => navigation.navigate('ReportDetail', { reportId: marker.report.id })}
+              accessibilityRole="button"
+              accessibilityLabel={`${cat?.label ?? 'Report'}, ${distLabel} away`}
             >
               <View style={[styles.arBubble, { borderColor: hazard?.color || COLORS.primary }]}>
                 <Icon name={cat?.icon || 'alert'} size={18} color={COLORS.textOnPrimary} />

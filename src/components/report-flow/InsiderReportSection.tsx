@@ -85,6 +85,7 @@ export function InsiderReportSection({
 
       <Field label="How long has this condition been observed? (optional)">
         <TextInput
+          accessibilityLabel="How long has this condition been observed? (optional)"
           style={styles.input}
           value={
             value.observedDurationDays === undefined
@@ -108,6 +109,7 @@ export function InsiderReportSection({
 
       <Field label="Prior internal report reference (optional)">
         <TextInput
+          accessibilityLabel="Prior internal report reference (optional)"
           style={styles.input}
           value={value.priorInternalReportRef ?? ''}
           onChangeText={(t) => update('priorInternalReportRef', t || undefined)}
@@ -120,6 +122,7 @@ export function InsiderReportSection({
 
       <Field label="Documentary reference (optional)">
         <TextInput
+          accessibilityLabel="Documentary reference (optional)"
           style={styles.input}
           value={value.documentaryReference ?? ''}
           onChangeText={(t) => update('documentaryReference', t || undefined)}
