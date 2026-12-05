@@ -151,7 +151,7 @@ export default function ReportDetailScreen() {
             {report.location.state ? `, ${report.location.state}` : ''}
           </Text>
         </View>
-        <TouchableOpacity style={styles.shareButton} onPress={handleShare}>
+        <TouchableOpacity style={styles.shareButton} onPress={handleShare} accessibilityRole="button" accessibilityLabel="Share report">
           <Icon name="share-variant" size={22} color={COLORS.primary} />
         </TouchableOpacity>
       </View>
