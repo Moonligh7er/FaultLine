@@ -3,7 +3,7 @@ import {
   View,
   Text,
   StyleSheet,
-  Dimensions,
+  useWindowDimensions,
   TouchableOpacity,
   Platform,
 } from 'react-native';
@@ -17,8 +17,6 @@ import { CATEGORIES, HAZARD_LEVELS } from '../constants/categories';
 import { RootStackParamList, Report } from '../types';
 import { getNearbyReports } from '../services/reports';
 import Icon from '../components/Icon';
-
-const { width: SCREEN_W, height: SCREEN_H } = Dimensions.get('window');
 
 type ARNavProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -38,6 +36,9 @@ export default function ARScreen() {
   const [heading, setHeading] = useState(0);
   const [markers, setMarkers] = useState<ARMarker[]>([]);
   const headingSubRef = useRef<{ remove: () => void } | null>(null);
+  // Read live: the module can load while the phone is in landscape, before
+  // this screen locks to portrait.
+  const { width: SCREEN_W, height: SCREEN_H } = useWindowDimensions();
 
   useEffect(() => {
     // Marker placement assumes the camera is held upright, so AR alone stays in
@@ -54,7 +55,7 @@ export default function ARScreen() {
     if (userLocation && reports.length > 0) {
       updateMarkers();
     }
-  }, [heading, userLocation, reports]);
+  }, [heading, userLocation, reports, SCREEN_W, SCREEN_H]);
 
   const init = async () => {
     const { status } = await Location.requestForegroundPermissionsAsync();
