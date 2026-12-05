@@ -20,7 +20,8 @@ module.exports = {
     slug: 'fault-line',
     scheme: 'faultline',
     version: '1.0.0',
-    orientation: 'portrait',
+    // Rotates everywhere (WCAG 1.3.4); only the AR view locks itself to portrait.
+    orientation: 'default',
     icon: './assets/icon.png',
     userInterfaceStyle: 'light',
     splash: {

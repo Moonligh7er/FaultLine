@@ -46,7 +46,7 @@ export default function ReportCard({ report, onPress }: ReportCardProps) {
   const thumbnail = report.media.find((m) => m.type === 'photo');
 
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.7}>
+    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.7} accessibilityRole="button">
       <View style={styles.header}>
         <View style={styles.iconWrap}>
           <Icon name={category?.icon || 'clipboard-text'} size={24} color={COLORS.primary} />

@@ -38,7 +38,7 @@ export default class ErrorBoundary extends Component<Props, State> {
           <Text style={styles.message}>
             {this.state.error?.message || 'An unexpected error occurred'}
           </Text>
-          <TouchableOpacity style={styles.retryButton} onPress={this.handleRetry}>
+          <TouchableOpacity style={styles.retryButton} onPress={this.handleRetry} accessibilityRole="button">
             <Text style={styles.retryText}>Try Again</Text>
           </TouchableOpacity>
         </View>

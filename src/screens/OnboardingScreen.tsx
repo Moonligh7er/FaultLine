@@ -3,7 +3,7 @@ import {
   View,
   Text,
   StyleSheet,
-  Dimensions,
+  useWindowDimensions,
   TouchableOpacity,
   FlatList,
 } from 'react-native';
@@ -13,8 +13,6 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { COLORS, SPACING, FONT_SIZES, BORDER_RADIUS } from '../constants/theme';
 import { RootStackParamList } from '../types';
 import Icon from '../components/Icon';
-
-const { width } = Dimensions.get('window');
 
 const ONBOARDING_KEY = 'onboarding_complete';
 
@@ -61,6 +59,7 @@ type OnboardingNav = NativeStackNavigationProp<RootStackParamList>;
 
 export default function OnboardingScreen() {
   const navigation = useNavigation<OnboardingNav>();
+  const { width } = useWindowDimensions();
   const [currentIndex, setCurrentIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
 
@@ -117,11 +116,11 @@ export default function OnboardingScreen() {
       {/* Buttons */}
       <View style={styles.buttons}>
         {currentIndex < slides.length - 1 && (
-          <TouchableOpacity onPress={handleComplete}>
+          <TouchableOpacity onPress={handleComplete} accessibilityRole="button">
             <Text style={styles.skipText}>Skip</Text>
           </TouchableOpacity>
         )}
-        <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
+        <TouchableOpacity style={styles.nextButton} onPress={handleNext} accessibilityRole="button">
           <Text style={styles.nextButtonText}>
             {currentIndex === slides.length - 1 ? "Let's Go!" : 'Next'}
           </Text>

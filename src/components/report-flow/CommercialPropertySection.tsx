@@ -54,6 +54,7 @@ export function CommercialPropertySection({
 
       <Field label="Business name" required>
         <TextInput
+          accessibilityLabel="Business name"
           style={styles.input}
           value={value.businessName ?? ''}
           onChangeText={(t) => update('businessName', t)}
@@ -65,6 +66,7 @@ export function CommercialPropertySection({
 
       <Field label="Full business address" required>
         <TextInput
+          accessibilityLabel="Full business address"
           style={styles.input}
           value={value.businessAddressFull ?? ''}
           onChangeText={(t) => update('businessAddressFull', t)}
@@ -77,6 +79,7 @@ export function CommercialPropertySection({
 
       <Field label="Chain identifier (optional)">
         <TextInput
+          accessibilityLabel="Chain identifier (optional)"
           style={styles.input}
           value={value.chainIdentifier ?? ''}
           onChangeText={(t) => update('chainIdentifier', t || undefined)}

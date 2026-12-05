@@ -205,7 +205,7 @@ export default function ReportDetailScreen() {
               </View>
             </View>
           ) : (
-            <TouchableOpacity style={styles.addAfterButton} onPress={handleAddResolvedPhoto}>
+            <TouchableOpacity style={styles.addAfterButton} onPress={handleAddResolvedPhoto} accessibilityRole="button">
               <Icon name="camera-plus" size={24} color={COLORS.primary} />
               <Text style={styles.addAfterText}>Add "after" photo to confirm fix</Text>
             </TouchableOpacity>
@@ -239,17 +239,17 @@ export default function ReportDetailScreen() {
 
       {/* Vote Buttons */}
       <View style={styles.voteSection}>
-        <TouchableOpacity style={styles.voteButton} onPress={handleUpvote}>
+        <TouchableOpacity style={styles.voteButton} onPress={handleUpvote} accessibilityRole="button" accessibilityLabel={`Upvote, ${report.upvoteCount}`}>
           <Icon name="thumb-up" size={24} color={COLORS.primary} />
           <Text style={styles.voteCount}>{report.upvoteCount}</Text>
           <Text style={styles.voteLabel}>Upvote</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.voteButton} onPress={handleConfirm}>
+        <TouchableOpacity style={styles.voteButton} onPress={handleConfirm} accessibilityRole="button" accessibilityLabel={`Confirm, ${report.confirmCount}`}>
           <Icon name="check-circle" size={24} color={COLORS.accent} />
           <Text style={styles.voteCount}>{report.confirmCount}</Text>
           <Text style={styles.voteLabel}>Confirm</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.voteButton} onPress={handleShare}>
+        <TouchableOpacity style={styles.voteButton} onPress={handleShare} accessibilityRole="button" accessibilityLabel="Share">
           <Icon name="share-variant" size={24} color={COLORS.secondary} />
           <Text style={styles.voteCount}> </Text>
           <Text style={styles.voteLabel}>Share</Text>

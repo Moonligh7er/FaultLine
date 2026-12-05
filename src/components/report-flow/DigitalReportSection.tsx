@@ -64,6 +64,7 @@ export function DigitalReportSection({
 
       <Field label="Assistive technology in use (optional)">
         <TextInput
+          accessibilityLabel="Assistive technology in use (optional)"
           style={styles.input}
           value={value.assistiveTech ?? ''}
           onChangeText={(t) => update('assistiveTech', t || undefined)}
@@ -78,6 +79,7 @@ export function DigitalReportSection({
         <View style={styles.rowItem}>
           <Field label="Browser (optional)">
             <TextInput
+              accessibilityLabel="Browser (optional)"
               style={styles.input}
               value={value.browser ?? ''}
               onChangeText={(t) => update('browser', t || undefined)}
@@ -91,6 +93,7 @@ export function DigitalReportSection({
         <View style={styles.rowItem}>
           <Field label="Platform (optional)">
             <TextInput
+              accessibilityLabel="Platform (optional)"
               style={styles.input}
               value={value.platform ?? ''}
               onChangeText={(t) => update('platform', t || undefined)}
@@ -105,6 +108,7 @@ export function DigitalReportSection({
 
       <Field label="WCAG success criterion (optional)">
         <TextInput
+          accessibilityLabel="WCAG success criterion (optional)"
           style={styles.input}
           value={value.wcagCriterion ?? ''}
           onChangeText={(t) => update('wcagCriterion', t || undefined)}
