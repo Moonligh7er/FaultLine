@@ -29,6 +29,7 @@ import { uploadMedia } from '../services/media';
 import { supabase } from '../services/supabase';
 import Icon from '../components/Icon';
 import SkeletonLoader from '../components/SkeletonLoader';
+import ContentReportButton from '../components/ContentReportModal';
 
 export default function ReportDetailScreen() {
   const route = useRoute();
@@ -414,10 +415,15 @@ export default function ReportDetailScreen() {
       </View>
 
       {/* Coordinates */}
-      <View style={[styles.section, { marginBottom: SPACING.xxl }]}>
+      <View style={styles.section}>
         <Text style={styles.coordsText}>
           {report.location.latitude.toFixed(6)}, {report.location.longitude.toFixed(6)}
         </Text>
+      </View>
+
+      {/* Content moderation: flag this public report */}
+      <View style={[styles.section, { marginBottom: SPACING.xxl }]}>
+        <ContentReportButton reportId={report.id} />
       </View>
     </ScrollView>
   );
