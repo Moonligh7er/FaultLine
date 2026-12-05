@@ -129,3 +129,10 @@ export const SHADOWS = {
     elevation: 6,
   },
 };
+
+// Every <Modal> passes this. iOS otherwise shows modals in portrait only and
+// turns a rotated screen back (WCAG 1.3.4 Orientation).
+export const MODAL_ORIENTATIONS: ('portrait' | 'landscape' | 'landscape-left' | 'landscape-right')[] = [
+  'portrait',
+  'landscape',
+];
