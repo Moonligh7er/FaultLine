@@ -24,6 +24,7 @@ export default function TermsOfServiceScreen() {
         • Appropriate content: Do not upload offensive, illegal, or irrelevant photos/descriptions.{'\n'}
         • No spam: Do not submit duplicate or frivolous reports to game the system.{'\n'}
         • No abuse: Do not harass other users, authorities, or misuse the platform.{'\n'}
+        • Flagging content: Anyone can flag a public report that breaks these rules with the "Report a problem with this post" button on that report.{'\n'}
         • Legal compliance: Follow all applicable local, state, and federal laws.
       </Text>
 

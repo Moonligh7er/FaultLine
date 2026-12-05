@@ -54,6 +54,16 @@ describe('assertRequestAllowed', () => {
     expect(() => assertRequestAllowed('http://formspree.io/f/x')).toThrow(/HTTPS/);
   });
 
+  it('allows the Formspree form paths (host-based: any path on an allowed host)', () => {
+    expect(() => assertRequestAllowed('https://formspree.io/f/xkjonelw')).not.toThrow(); // content reports
+    expect(() => assertRequestAllowed('https://formspree.io/f/mlgojojg')).not.toThrow(); // feedback
+  });
+
+  it('blocks look-alike Formspree hosts', () => {
+    expect(() => assertRequestAllowed('https://formspree.io.evil.net/f/xkjonelw')).toThrow(/blocked/);
+    expect(() => assertRequestAllowed('https://evil.formspree.io/f/xkjonelw')).toThrow(/blocked/);
+  });
+
   it('allows local file reads', () => {
     expect(() => assertRequestAllowed('file:///data/user/0/cache/photo.jpg')).not.toThrow();
   });

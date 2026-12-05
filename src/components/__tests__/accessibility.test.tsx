@@ -10,6 +10,7 @@ import { render } from '@testing-library/react-native';
 import { TextInput, TouchableOpacity, View } from 'react-native';
 import ReportCard from '../ReportCard';
 import BetaBadge from '../BetaBadge';
+import ContentReportButton, { ContentReportModal } from '../ContentReportModal';
 import { CorridorReportSection } from '../report-flow/CorridorReportSection';
 import { DigitalReportSection } from '../report-flow/DigitalReportSection';
 import { CommercialPropertySection } from '../report-flow/CommercialPropertySection';
@@ -54,6 +55,8 @@ async function violations(el: React.ReactElement): Promise<string[]> {
 const cases: [string, React.ReactElement][] = [
   ['ReportCard', <ReportCard report={makeReport()} onPress={noop} />],
   ['BetaBadge', <BetaBadge />],
+  ['ContentReportButton', <ContentReportButton reportId="r1" />],
+  ['ContentReportModal', <ContentReportModal reportId="r1" visible onClose={noop} />],
   ['CorridorReportSection', <CorridorReportSection value={{}} onChange={noop} onPickStart={noop} onPickEnd={noop} />],
   ['DigitalReportSection', <DigitalReportSection value={makeDigitalContext()} onChange={noop} />],
   ['CommercialPropertySection', <CommercialPropertySection value={{}} onChange={noop} />],
