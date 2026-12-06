@@ -14,14 +14,17 @@ const realAdmobId = (v) => (v && !v.includes('xxxx') ? v : null);
 // admits exactly this host.
 const TTS_PROXY_URL = process.env.TTS_PROXY_URL || 'https://app.fault-line.dev/api/tts';
 
+// @moonligh7er/fault-line on expo.dev (created by eas init 2026-12-06). Not a
+// secret. EAS_PROJECT_ID overrides it only with a real UUID.
 const EAS_PROJECT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(process.env.EAS_PROJECT_ID || '')
   ? process.env.EAS_PROJECT_ID
-  : undefined;
+  : '32a7f5ac-6fd6-4d20-bb50-dd092388954c';
 
 module.exports = {
   expo: {
     name: 'Fault Line',
     slug: 'fault-line',
+    owner: 'moonligh7er',
     scheme: 'faultline',
     version: '1.0.0',
     // Rotates everywhere (WCAG 1.3.4); only the AR view locks itself to portrait.
