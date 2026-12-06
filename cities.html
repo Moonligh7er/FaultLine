@@ -214,7 +214,7 @@ table.tier td.price { color: var(--tile-hot); font-weight: 700; }
   <h2>Request a demo</h2>
   <p>Public works directors, constituent services managers, and council staffers: send one line about your city and its current 311 setup. I&apos;ll follow up with a scoped demo — no sales rep, no CRM sequence.</p>
   <a href="feedback.html?topic=city-demo" class="btn btn-primary">Request a demo →</a>
-  <a data-email="owner@example.com|owner@example.com" href="feedback.html?topic=city-demo" class="btn btn-outline">Or email directly</a>
+  <a href="feedback.html?topic=city-demo" class="btn btn-outline">Or send us a message</a>
   <p style="font-family:var(--ff-mono); font-size:12px; color:var(--steel-light); letter-spacing:1.5px; text-transform:uppercase; margin-top:20px;">Response within 2 business days · No sales rep · One person, one inbox.</p>
 </div>
 
@@ -236,14 +236,6 @@ table.tier td.price { color: var(--tile-hot); font-weight: 700; }
   <br><br>&copy; 2025-2026 Moonlit Social Labs · Fault Line is a product of Moonlit Social Labs
 </footer>
 
-<script>
-document.querySelectorAll('a[data-email]').forEach(function(el) {
-  var parts = el.getAttribute('data-email').split('|');
-  var email = parts[0] + '@' + parts[1];
-  el.href = 'mailto:' + email + '?subject=Fault%20Line%20city%20demo%20request';
-  // Keep visible label as-is on this page so both direct email and the feedback form remain discoverable.
-});
-</script>
 
 </body>
 </html>

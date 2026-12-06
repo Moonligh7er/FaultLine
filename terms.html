@@ -141,7 +141,7 @@ main strong { color: var(--tile); font-weight: 600; }
 </ul>
 
 <h2>13. Contact</h2>
-<p>Questions about these terms: <a data-email="owner@example.com|owner@example.com">loading...</a><br>
+<p>Questions about these terms: <a href="feedback.html">contact form</a><br>
 Michael Wylde · Moonlit Social Labs</p>
 </main>
 
@@ -156,14 +156,6 @@ Michael Wylde · Moonlit Social Labs</p>
   <br><br>&copy; 2025-2026 Moonlit Social Labs · Fault Line is a product of Moonlit Social Labs
 </footer>
 
-<script>
-document.querySelectorAll('a[data-email]').forEach(function(el) {
-  var parts = el.getAttribute('data-email').split('|');
-  var email = parts[0] + '@' + parts[1];
-  el.href = 'mailto:' + email;
-  el.textContent = email;
-});
-</script>
 
 </body>
 </html>

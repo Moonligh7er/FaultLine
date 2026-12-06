@@ -143,7 +143,7 @@ main p { font-family: var(--ff-body); color: var(--tile-dim); margin-bottom: 18p
 
   <h2><em>Contact</em>.</h2>
   <div class="contact-block">
-    <p>All inquiries: <a data-email="owner@example.com|owner@example.com">loading...</a></p>
+    <p>All inquiries: <a href="feedback.html">contact form</a></p>
     <p style="font-family:var(--ff-mono); font-size:13px; color:var(--steel-light); letter-spacing:1.5px; text-transform:uppercase;">Michael Wylde · Moonlit Social Labs</p>
     <p style="margin-top:16px;">Want to report a bug or request a feature? Visit our <a href="feedback.html">feedback page</a>.</p>
     <p>Want to support our work? <a href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener">Buy us a coffee on Ko-fi</a>.</p>
@@ -181,14 +181,6 @@ main p { font-family: var(--ff-body); color: var(--tile-dim); margin-bottom: 18p
   <br><br>&copy; 2025-2026 Moonlit Social Labs · Fault Line is a product of Moonlit Social Labs
 </footer>
 
-<script>
-document.querySelectorAll('a[data-email]').forEach(function(el) {
-  var parts = el.getAttribute('data-email').split('|');
-  var email = parts[0] + '@' + parts[1];
-  el.href = 'mailto:' + email;
-  el.textContent = email;
-});
-</script>
 
 </body>
 </html>
