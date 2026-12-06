@@ -515,15 +515,6 @@
   <br><br>&copy; 2025-2026 Moonlit Social Labs · Fault Line is a product of Moonlit Social Labs
 </footer>
 
-<script>
-// Email obfuscation — prevents scraping by bots
-document.querySelectorAll('a[data-email]').forEach(function(el) {
-  var parts = el.getAttribute('data-email').split('|');
-  var email = parts[0] + '@' + parts[1];
-  el.href = 'mailto:' + email;
-  el.textContent = email;
-});
-</script>
 
 </body>
 </html>

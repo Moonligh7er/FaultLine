@@ -110,6 +110,7 @@ main strong { color: var(--tile); font-weight: 600; }
   <li><strong>Government authorities:</strong> Aggregated, anonymized report data when escalating confirmed issues. Your name and email are never included.</li>
   <li><strong>Public dashboards:</strong> Infrastructure health scores, city rankings, and aggregate statistics are publicly visible. No individual user data is exposed.</li>
   <li><strong>Crash reporting:</strong> Anonymized crash data with Sentry.</li>
+  <li><strong>Forms:</strong> Messages you send through our contact, feedback and accessibility forms, and flags on reports, go to Formspree, which delivers them to us. They include what you type and, if you give it, your email address so we can reply.</li>
   <li><strong>Sign-in security check:</strong> When you sign in, Cloudflare Turnstile checks that you&apos;re not a bot. Cloudflare receives your IP address and basic browser or device information for this check only.</li>
   <li><strong>Ad networks:</strong> Google AdMob receives standard ad request data. No personal information shared.</li>
   <li><strong>Legal:</strong> If required by law or to protect safety.</li>
@@ -127,10 +128,10 @@ main strong { color: var(--tile); font-weight: 600; }
 <h2>5. Your rights</h2>
 <ul>
   <li><strong>Access:</strong> View all your reports and profile data in the app.</li>
-  <li><strong>Delete:</strong> Request deletion of your account and all associated data by emailing <a data-email="moonlit-social-labs|proton.me">loading...</a>.</li>
+  <li><strong>Delete:</strong> Delete your account and all associated data in the app (Profile → Delete account), or ask us to do it through the <a href="feedback.html">contact form</a>.</li>
   <li><strong>Anonymous reporting:</strong> Use the app without creating an account.</li>
   <li><strong>Opt-out of tracking:</strong> Deny the iOS tracking prompt. Disable proximity alerts and commute learning in settings.</li>
-  <li><strong>Data portability:</strong> Request an export of your data by emailing us.</li>
+  <li><strong>Data portability:</strong> Request an export of your data through the <a href="feedback.html">contact form</a>.</li>
 </ul>
 
 <h2>6. Children&apos;s privacy</h2>
@@ -141,7 +142,7 @@ main strong { color: var(--tile); font-weight: 600; }
 
 <h2>8. Contact</h2>
 <p>For privacy questions or data deletion requests:<br>
-Email: <a data-email="moonlit-social-labs|proton.me">loading...</a><br>
+Contact form: <a href="feedback.html">fault-line.dev/feedback.html</a><br>
 Michael Wylde · Moonlit Social Labs</p>
 </main>
 
@@ -156,14 +157,6 @@ Michael Wylde · Moonlit Social Labs</p>
   <br><br>&copy; 2025-2026 Moonlit Social Labs · Fault Line is a product of Moonlit Social Labs
 </footer>
 
-<script>
-document.querySelectorAll('a[data-email]').forEach(function(el) {
-  var parts = el.getAttribute('data-email').split('|');
-  var email = parts[0] + '@' + parts[1];
-  el.href = 'mailto:' + email;
-  el.textContent = email;
-});
-</script>
 
 </body>
 </html>
