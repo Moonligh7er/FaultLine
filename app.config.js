@@ -14,6 +14,10 @@ const realAdmobId = (v) => (v && !v.includes('xxxx') ? v : null);
 // admits exactly this host.
 const TTS_PROXY_URL = process.env.TTS_PROXY_URL || 'https://app.fault-line.dev/api/tts';
 
+const EAS_PROJECT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(process.env.EAS_PROJECT_ID || '')
+  ? process.env.EAS_PROJECT_ID
+  : undefined;
+
 module.exports = {
   expo: {
     name: 'Fault Line',
@@ -126,9 +130,9 @@ module.exports = {
       admobBannerIdIos: process.env.ADMOB_BANNER_ID_IOS || '',
       // Read by src/services/maps.ts — Android maps crash without a key.
       googleMapsAndroidKey: Boolean(process.env.GOOGLE_MAPS_ANDROID_KEY),
-      eas: {
-        projectId: process.env.EAS_PROJECT_ID || '',
-      },
+      // Only a real EAS project ID (a UUID); a placeholder makes `eas init`
+      // think the project is linked and then fail with "Invalid UUID appId".
+      ...(EAS_PROJECT_ID ? { eas: { projectId: EAS_PROJECT_ID } } : {}),
     },
   },
 };
