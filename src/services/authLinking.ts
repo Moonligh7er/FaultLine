@@ -39,12 +39,16 @@ export async function clearPendingSignIn(): Promise<void> {
   } catch {}
 }
 
-// Requests a magic link (PKCE) and marks the sign-in as pending.
-export async function requestMagicLink(email: string): Promise<{ error: { message: string } | null }> {
+// Requests a magic link (PKCE) and marks the sign-in as pending. captchaToken
+// comes from SignInCaptcha (Cloudflare Turnstile, checked by Supabase Auth).
+export async function requestMagicLink(
+  email: string,
+  captchaToken?: string,
+): Promise<{ error: { message: string } | null }> {
   await setPendingSignIn();
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: AUTH_CALLBACK_URL },
+    options: { emailRedirectTo: AUTH_CALLBACK_URL, captchaToken },
   });
   if (error) await clearPendingSignIn();
   return { error };

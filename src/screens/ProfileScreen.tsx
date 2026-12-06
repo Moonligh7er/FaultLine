@@ -6,6 +6,7 @@ import { COLORS, SPACING, FONT_SIZES, BORDER_RADIUS, SHADOWS } from '../constant
 import { RootStackParamList } from '../types';
 import { supabase } from '../services/supabase';
 import { requestMagicLink } from '../services/authLinking';
+import SignInCaptcha from '../components/SignInCaptcha';
 import { clearLocalUserData } from '../services/localData';
 import { getSmartPushPrefs, setCommuteAlertsEnabled } from '../services/smartPush';
 import { UserProfile } from '../types';
@@ -26,6 +27,8 @@ export default function ProfileScreen() {
   const [currentLang, setCurrentLang] = useState(i18n.locale);
   const [authEmail, setAuthEmail] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaKey, setCaptchaKey] = useState(0);
   const [authSent, setAuthSent] = useState(false);
   const [commuteAlerts, setCommuteAlerts] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -141,9 +144,16 @@ export default function ProfileScreen() {
       Alert.alert(t('error'), 'Please enter a valid email address.');
       return;
     }
+    if (!captchaToken) {
+      Alert.alert(t('error'), 'Please complete the security check first.');
+      return;
+    }
     setAuthLoading(true);
-    const { error } = await requestMagicLink(trimmed);
+    const { error } = await requestMagicLink(trimmed, captchaToken);
     setAuthLoading(false);
+    // A CAPTCHA token works once; show a fresh check either way.
+    setCaptchaToken(null);
+    setCaptchaKey((k) => k + 1);
     if (error) {
       Alert.alert(t('error'), error.message);
     } else {
@@ -279,11 +289,12 @@ export default function ProfileScreen() {
                 accessibilityLabel="Email address"
                 editable={!authLoading}
               />
+              <SignInCaptcha key={captchaKey} onToken={setCaptchaToken} />
               <HapticButton
-                style={[styles.loginButton, authLoading && { opacity: 0.6 }]}
+                style={[styles.loginButton, (authLoading || !captchaToken) && { opacity: 0.6 }]}
                 onPress={handleMagicLink}
                 hapticType="medium"
-                disabled={authLoading}
+                disabled={authLoading || !captchaToken}
               >
                 {authLoading ? (
                   <ActivityIndicator color={COLORS.textOnPrimary} size="small" />
