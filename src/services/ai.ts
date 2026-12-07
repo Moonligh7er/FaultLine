@@ -9,8 +9,8 @@ import { CATEGORIES, HAZARD_LEVELS } from '../constants/categories';
 // Every function has a complete non-AI fallback.
 //
 // Model routing (in edge function):
-//   Sonnet 4.6: legal letters, escalation emails, feedback triage
-//   Haiku 4.5: descriptions, notifications, summaries, photo analysis
+//   Sonnet 5.5: legal letters, escalation emails, feedback triage
+//   Haiku 5.5: descriptions, notifications, summaries, photo analysis
 // ============================================================
 
 // --- RESULT CACHING ---
@@ -46,7 +46,7 @@ export async function getCachedResult(
 }
 
 // --- AUTO-GENERATE REPORT DESCRIPTION ---
-// Model: Haiku 4.5 | Fallback: empty string
+// Model: Haiku 5.5 | Fallback: empty string
 
 export async function generateDescription(
   category: ReportCategory,
@@ -84,7 +84,7 @@ Be specific — cite dimensions, surface type, visible damage. Include street na
 }
 
 // --- TRANSCRIBE VIDEO TESTIMONIAL ---
-// Model: Haiku 4.5 | Fallback: empty string
+// Model: Haiku 5.5 | Fallback: empty string
 // Note: True audio transcription requires Whisper API integration
 
 export async function transcribeTestimonial(
@@ -107,7 +107,7 @@ Note: Direct audio transcription requires Whisper API. Generate a metadata note:
 }
 
 // --- AI-ENHANCED DEMAND LETTER ---
-// Model: Sonnet 4.6 | Fallback: base template letter
+// Model: Sonnet 5.5 | Fallback: base template letter
 
 export async function enhanceDemandLetter(
   baseLetter: string,
@@ -143,7 +143,7 @@ Instructions:
 }
 
 // --- AI ESCALATION EMAIL ---
-// Model: Sonnet 4.6 | Fallback: static template
+// Model: Sonnet 5.5 | Fallback: static template
 
 export async function generateEscalationEmail(
   authorityName: string, category: string, location: string,
@@ -178,7 +178,7 @@ Return JSON: {"subject": "...", "body": "..."}`,
 }
 
 // --- AI PHOTO COMPARISON ---
-// Model: Haiku 4.5 vision | Fallback: GPS proximity
+// Model: Haiku 5.5 vision | Fallback: GPS proximity
 
 export async function comparePhotos(
   photo1Base64: string, photo2Base64: string,
@@ -192,7 +192,7 @@ export async function comparePhotos(
 }
 
 // --- AI FEEDBACK TRIAGE ---
-// Model: Sonnet 4.6 | Fallback: raw submissions
+// Model: Sonnet 5.5 | Fallback: raw submissions
 
 export async function triageFeedback(
   feedbackItems: { id: string; type: string; subject: string; message: string }[],
@@ -213,7 +213,7 @@ export async function triageFeedback(
 }
 
 // --- AI NOTIFICATION COPY ---
-// Model: Haiku 4.5 | Fallback: static strings
+// Model: Haiku 5.5 | Fallback: static strings
 
 export async function generateNotificationCopy(
   event: string, context: Record<string, any>,
@@ -231,7 +231,7 @@ export async function generateNotificationCopy(
 }
 
 // --- AI REPORT SUMMARIZATION ---
-// Model: Haiku 4.5 | Fallback: formatted data string
+// Model: Haiku 5.5 | Fallback: formatted data string
 
 export async function summarizeCluster(
   category: string, location: string, reportCount: number,

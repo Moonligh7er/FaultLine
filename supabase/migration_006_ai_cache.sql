@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS ai_cache (
   report_id UUID REFERENCES reports(id) ON DELETE CASCADE,
   task_type TEXT NOT NULL,
   result JSONB NOT NULL,
-  model TEXT DEFAULT 'claude-haiku-4-5',
+  model TEXT, -- default dropped in migration 047; callers set it
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
