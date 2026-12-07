@@ -2,7 +2,7 @@
 // Kokoro TTS — shared Modal GPU TTS server, reached via fault-line-web.
 // ============================================================
 // Posts text → fault-line-web /api/tts → receives audio/wav → caches to a
-// temp file → plays via expo-av. Falls back to native expo-speech on failure
+// temp file → plays via expo-audio. Falls back to native expo-speech on failure
 // (network error, cold-start timeout, rate limit, proxy unreachable).
 //
 // The proxy URL comes from app config (extra.ttsProxyUrl, set in
@@ -16,7 +16,7 @@
 // never calls Modal itself.
 // ============================================================
 
-import { Audio } from 'expo-av';
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Speech from 'expo-speech';
 import Constants from 'expo-constants';
@@ -50,7 +50,7 @@ const DEFAULT_VOICE: KokoroVoice = 'bf_emma';
 const REQUEST_TIMEOUT_MS = 20_000;
 const MAX_TEXT_LENGTH = 2000;
 
-let activeSound: Audio.Sound | null = null;
+let activePlayer: AudioPlayer | null = null;
 
 /**
  * Speak `text` using Kokoro TTS. Returns a promise that resolves when
@@ -97,10 +97,11 @@ export async function kokoroSpeak(
 /** Cancel any in-progress Kokoro playback (and stop expo-speech). */
 export async function kokoroStop(): Promise<void> {
   try {
-    if (activeSound) {
-      await activeSound.stopAsync();
-      await activeSound.unloadAsync();
-      activeSound = null;
+    if (activePlayer) {
+      const p = activePlayer;
+      activePlayer = null;
+      p.pause();
+      p.remove();
     }
   } catch {
     // ignore
@@ -171,21 +172,18 @@ async function playWav(
   // Stop any previous playback first
   await kokoroStop();
 
-  const { sound } = await Audio.Sound.createAsync(
-    { uri },
-    { shouldPlay: true },
-    (status) => {
-      if (!status.isLoaded) return;
-      if (status.didJustFinish) {
-        sound.unloadAsync().catch(() => {});
-        if (activeSound === sound) activeSound = null;
-        // best-effort cleanup of the temp file
-        FileSystem.deleteAsync(uri, { idempotent: true }).catch(() => {});
-        onDone?.();
-      }
-    },
-  );
-  activeSound = sound;
+  const player = createAudioPlayer({ uri });
+  const sub = player.addListener('playbackStatusUpdate', (status) => {
+    if (!status.didJustFinish) return;
+    sub.remove();
+    if (activePlayer === player) activePlayer = null;
+    player.remove();
+    // best-effort cleanup of the temp file
+    FileSystem.deleteAsync(uri, { idempotent: true }).catch(() => {});
+    onDone?.();
+  });
+  activePlayer = player;
+  player.play();
   onStart?.();
 }
 

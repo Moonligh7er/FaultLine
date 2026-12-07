@@ -135,7 +135,7 @@ export default function App() {
 
     // Re-sync when app comes to foreground
     const appStateSub = AppState.addEventListener('change', (nextState: AppStateStatus) => {
-      if (appState.current.match(/inactive|background/) && nextState === 'active') {
+      if (appState.current?.match(/inactive|background/) && nextState === 'active') {
         processQueue().catch(() => {});
         recordLocationPoint().catch(() => {});
       }
