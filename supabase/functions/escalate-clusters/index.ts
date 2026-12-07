@@ -181,7 +181,7 @@ Thank you for your service to the community.
 
 Respectfully,
 Fault Line Community Reports
-reports@fault-line.dev
+replies@reply.fault-line.dev
 
 ---
 Report ID: ${s.cluster_id}

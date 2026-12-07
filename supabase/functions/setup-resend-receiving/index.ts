@@ -3,7 +3,7 @@
 // Sets up inbound replies using the Resend key stored as a Supabase secret,
 // so the key never leaves Supabase:
 //   {"action":"diagnose"} → whether RESEND_API_KEY is set, and what Resend says
-//   {"action":"domain"}   → create/find replies.fault-line.dev with receiving
+//   {"action":"domain"}   → create/find reply.fault-line.dev with receiving
 //                           enabled; returns its DNS records (public values)
 //   {"action":"verify"}   → trigger verification; returns record statuses
 //   {"action":"webhook"}  → ensure email.received webhook → inbound-email
@@ -17,7 +17,9 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL') || '';
 const SUPABASE_SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
 // One Full-access key (RESEND_API_KEY) both sends and reads replies.
 const KEY = (Deno.env.get('RESEND_API_KEY') || '').trim();
-const DOMAIN = 'replies.fault-line.dev';
+// Replies land on a subdomain so the root MX can belong to the owner's mailbox.
+const DOMAIN = 'reply.fault-line.dev';
+const REPLY_ADDRESS = `replies@${DOMAIN}`;
 const WEBHOOK = `${SUPABASE_URL}/functions/v1/inbound-email`;
 
 const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY);
@@ -100,12 +102,22 @@ Deno.serve(async (req) => {
     return json({ update_status: upd.status, update_message: upd.data?.message ?? null, capabilities: after?.capabilities, records: records(after) });
   }
 
+  if (action === 'disable-root-receiving') {
+    // Root fault-line.dev keeps sending; receiving moves to DOMAIN.
+    const list = await api('GET', '/domains');
+    const hit = (list.data?.data ?? []).find((d: { name: string }) => d.name === 'fault-line.dev');
+    if (!hit) return json({ error: 'fault-line.dev not in Resend' }, 404);
+    const upd = await api('PATCH', `/domains/${hit.id}`, { capabilities: { sending: 'enabled', receiving: 'disabled' } });
+    const after = (await api('GET', `/domains/${hit.id}`)).data;
+    return json({ update_status: upd.status, update_message: upd.data?.message ?? null, capabilities: after?.capabilities });
+  }
+
   if (action === 'test-receive') {
-    // Sends one email to replies@fault-line.dev; it should come back through
+    // Sends one email to REPLY_ADDRESS; it should come back through
     // the email.received webhook and land in inbound_messages.
     const from = Deno.env.get('FROM_EMAIL') || 'reports@fault-line.dev';
     const sent = await api('POST', '/emails', {
-      from: `Fault Line receiving test <${from}>`, to: ['replies@fault-line.dev'],
+      from: `Fault Line receiving test <${from}>`, to: [REPLY_ADDRESS],
       subject: 'Fault Line receiving test', text: 'Automated check that replies reach Fault Line. Safe to ignore.',
     });
     return json({ send_status: sent.status, id: sent.data?.id ?? null, message: sent.data?.message ?? null });
@@ -146,7 +158,7 @@ Deno.serve(async (req) => {
     return json({ webhook: created.data?.id, secret_stored: true, source: 'replaced', old_deleted: removed ? removed.status < 300 : null });
   }
 
-  return json({ error: 'action must be diagnose | domain | verify | webhook | store-webhook-secret' }, 400);
+  return json({ error: 'action must be diagnose | domain | verify | enable-existing | disable-root-receiving | test-receive | webhook | store-webhook-secret' }, 400);
 });
 
 /** Stores a Resend (Svix) signing secret in Vault. Never returned or logged. */
