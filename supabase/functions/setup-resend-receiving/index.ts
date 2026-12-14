@@ -115,9 +115,11 @@ Deno.serve(async (req) => {
   if (action === 'test-receive') {
     // Sends one email to REPLY_ADDRESS; it should come back through
     // the email.received webhook and land in inbound_messages.
+    // Optional `to` checks the owner's root mailbox; only fault-line.dev addresses.
     const from = Deno.env.get('FROM_EMAIL') || 'reports@fault-line.dev';
+    const to = typeof body?.to === 'string' && /^[a-z0-9._-]+@fault-line\.dev$/i.test(body.to) ? body.to : REPLY_ADDRESS;
     const sent = await api('POST', '/emails', {
-      from: `Fault Line receiving test <${from}>`, to: [REPLY_ADDRESS],
+      from: `Fault Line receiving test <${from}>`, to: [to],
       subject: 'Fault Line receiving test', text: 'Automated check that replies reach Fault Line. Safe to ignore.',
     });
     return json({ send_status: sent.status, id: sent.data?.id ?? null, message: sent.data?.message ?? null });
