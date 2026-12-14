@@ -145,3 +145,27 @@ scripts/open311/
 
 # Play Console service-account key (EAS submit) — NEVER commit
 google-service-account.json
+
+# ============================================================
+# Final Checks baseline (2026-12-14): working notes, AI assistant
+# files and build/signing artifacts never get tracked
+# ============================================================
+TODO.md
+NOTES.md
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
+.windsurf/
+owner/
+*.pem
+keystore.properties
+.vercel/
+.netlify/
+.turbo/
+*.apk
+*.aab
+*.ipa
+desktop.ini

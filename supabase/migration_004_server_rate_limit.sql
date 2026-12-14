@@ -71,3 +71,8 @@ BEGIN
   DELETE FROM submission_log WHERE created_at < NOW() - INTERVAL '24 hours';
 END;
 $$ LANGUAGE plpgsql;
+
+-- Service role only: no policies, no client grants. (Already the state of the
+-- live database; recorded here 2026-12-14 so a rebuild from these files matches.)
+ALTER TABLE submission_log ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON submission_log FROM anon, authenticated;
